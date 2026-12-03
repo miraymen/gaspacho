@@ -1,0 +1,44 @@
+/* GASPACHO additions on top of style.css (the AvatarAnyone page's stylesheet, unchanged) */
+
+/* hero: a plain (opaque) scene video under the nav bar */
+.hero-stage .hero-video { top: 65px; height: calc(100% - 65px); object-fit: cover; background: #000; }
+
+/* phones: style.css centres the caption with translateX(-50%) but a later rule moves its left edge to ~1rem, which pushes
+   the title off the screen; put the left edge back in the middle */
+@media (max-width: 700px) { .hero-caption { left: 50%; width: max-content; max-width: 90vw; } }
+
+/* venue badge above the authors */
+.section-meta .badge { margin-bottom: 26px; }
+
+/* abstract */
+.abstract { max-width: 900px; margin: 0; color: var(--muted); font-size: 17px; font-weight: 300; line-height: 1.75;
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* scene carousel: 16:9 4K renders in a framed box */
+.scene-media { aspect-ratio: 16 / 9; width: min(100%, calc(74vh * 1.7778)); }
+.scene-media video { object-fit: cover; }
+
+/* the scene videos, one under another (no carousel: the user prefers scrolling) */
+.video-stack { display: flex; flex-direction: column; gap: 56px; }
+.video-stack .eng-cell figcaption { font-family: 'Roboto', sans-serif; font-size: 17px; font-weight: 400; letter-spacing: .01em;
+  color: var(--muted); margin-top: 14px; }
+
+/* the asterisk on a name, explained under the buttons */
+.pub-name sup { font-size: .65em; margin-left: 1px; }
+
+/* static / dynamic reconstruction: one block per dataset, one under another */
+.dataset .sub-h { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.dataset:first-of-type .sub-h { margin-top: 10px; }
+
+/* reconstruction pairs: two renders on white, side by side */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1080px; margin: 0 auto; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.recon-box { aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--hair);
+  box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
+.recon-box video { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.pair-cap { text-align: center; max-width: 1080px; margin: 14px auto 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+  color: var(--muted); letter-spacing: .04em; }
+
+/* a figure narrower than the text column */
+.figure-card.narrow { max-width: 900px; margin-left: auto; margin-right: auto; }
+.figure-card + .figcap { text-align: center; }
